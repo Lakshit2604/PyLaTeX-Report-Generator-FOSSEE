@@ -1,0 +1,161 @@
+\documentclass[12pt]{article}%
+\usepackage[T1]{fontenc}%
+\usepackage[utf8]{inputenc}%
+\usepackage{lmodern}%
+\usepackage{textcomp}%
+\usepackage{geometry}%
+\geometry{tmargin=2.5cm,lmargin=2.5cm,rmargin=2.5cm,bmargin=2.5cm}%
+\usepackage{graphicx}%
+\usepackage{tikz}%
+\usepackage{pgfplots}%
+\pgfplotsset{compat=newest}%
+%
+
+\makeatletter
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-3.5ex \@plus -1ex \@minus -.2ex}%
+                                   {2.3ex \@plus.2ex}%
+                                   {\normalfont\LARGE\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-3.25ex\@plus -1ex \@minus -.2ex}%
+                                     {1.5ex \@plus .2ex}%
+                                     {\normalfont\Large\bfseries}}
+\makeatother
+%
+\setlength{\parskip}{1em}%
+\pagestyle{plain}%
+%
+\begin{document}%
+\pagestyle{empty}%
+\normalsize%
+\begin{titlepage}%
+\centering%
+\vspace*{3cm}%
+{\Huge \textbf{Structural Analysis of a Simply Supported Beam} \par}%
+\vspace{1cm}%
+{\Large Shear Force and Bending Moment Distribution Analysis under UDL \par}%
+\vfill%
+{\large \textbf{Submitted by:} \par}%
+\vspace{0.5cm}%
+{\Large Lakshit Gupta \par}%
+{\large Registration ID: 24BAI10476 \par}%
+\vspace{2cm}%
+{\large \today \par}%
+\end{titlepage}%
+\clearpage%
+\setcounter{page}{2}%
+\tableofcontents%
+\clearpage%
+\section{Introduction}%
+\label{sec:Introduction}%
+\subsection{Beam Description}%
+\label{subsec:BeamDescription}%
+This report presents the static structural analysis of a simply supported beam subjected to a Uniformly Distributed Load (UDL) across its entire span. The UDL assumption effectively models scenarios such as the beam's self{-}weight or a constant superimposed dead load (e.g., a floor slab).%
+The primary objective is to evaluate the internal equilibrium of the beam by generating the Shear Force Diagram (SFD) and Bending Moment Diagram (BMD). These diagrams identify critical stress points, specifically the locations of zero shear and maximum bending moment, which are governing factors in structural design.%
+
+
+\begin{figure}[h!]%
+\centering%
+\includegraphics[width=12cm]{/Users/lakshitsmac/Documents/FOSSEE/Simply Supported Beam.png}%
+\caption{Simply Supported Beam Configuration}%
+\centering%
+\end{figure}
+
+%
+\clearpage%
+\section{Input Data}%
+\label{sec:InputData}%
+\subsection{Mathematical Model}%
+\label{subsec:MathematicalModel}%
+For a simply supported beam of length $L$ carrying a uniform load $w$ (kN/m), the internal forces are defined by the following analytical functions:%
+\par\vspace{0.5em} \noindent \textbf{Reaction Forces:} $R_A = R_B = \frac{wL}{2}$%
+\par\vspace{1em} \noindent \textbf{Shear Force ($V$):}%
+The shear force varies linearly along the span:%
+$$V(x) = w \left( \frac{L}{2} - x \right)$$%
+\par\vspace{1em} \noindent \textbf{Bending Moment ($M$):}%
+The bending moment follows a parabolic profile, reaching its peak at mid-span:%
+$$M(x) = \frac{wx}{2}(L - x)$$
+
+%
+\subsection{Data Acquisition}%
+\label{subsec:DataAcquisition}%
+The loading data and resulting internal forces were pre-calculated and exported to an Excel datasheet. The table below represents a discretized dataset of the continuous load function, capturing the Shear Force ($V$) and Bending Moment ($M$) at specific intervals along the $x$-axis. This numerical approach ensures accuracy in plotting the response curves.
+
+%
+
+
+\begin{table}[h!]%
+\centering%
+\begin{tabular}{|c|c|c|}%
+\hline%
+x&Shear force&Bending Moment\\%
+\hline%
+0.0&45.0&0.0\\%
+\hline%
+1.5&36.0&60.75\\%
+\hline%
+3.0&27.0&108.0\\%
+\hline%
+4.5&18.0&141.75\\%
+\hline%
+6.0&9.0&162.0\\%
+\hline%
+7.5&0.0&168.75\\%
+\hline%
+9.0&{-}9.0&162.0\\%
+\hline%
+10.5&{-}18.0&141.75\\%
+\hline%
+12.0&{-}27.0&108.0\\%
+\hline%
+13.5&{-}36.0&60.75\\%
+\hline%
+15.0&{-}45.0&0.0\\%
+\hline%
+\end{tabular}%
+\end{table}
+
+%
+\clearpage%
+\section{Analysis}%
+\label{sec:Analysis}%
+\subsection{Shear Force Diagram}%
+\label{subsec:ShearForceDiagram}%
+The Shear Force Diagram (SFD) below confirms the linear variation expected from a UDL. The shear force is maximum at the supports ($R_A$ and $R_B$) and crosses zero at the mid-span ($L/2$). The sign change indicates the transition from positive to negative shear, which corresponds to the point of maximum bending moment.%
+\par\vspace{3.5cm}%
+
+
+\begin{figure}[h!]%
+\centering%
+\begin{tikzpicture}%
+\begin{axis}[axis lines=left, ticks=both, height=6cm, width=12cm, title=Shear Force Distribution, enlarge x limits=false, xmin=0.0, xmax=15.0, ymin=-44.99999999999999, ymax=45.00000000000001, xlabel={Span (m)}, ylabel={Shear Force (kN)}]%
+\draw[purple, thick] (axis cs:0,0) -- (axis cs:15.2,0);%
+\definecolor{col8350585359710415668}{rgb}{0.502,0.000,0.000}\fill[col8350585359710415668](axis cs:0.0,0) rectangle (axis cs:0.25,45.0);\definecolor{col2903934098651707126}{rgb}{0.543,0.000,0.000}\fill[col2903934098651707126](axis cs:0.25,0) rectangle (axis cs:0.5,43.5);\definecolor{col6872101734026977186}{rgb}{0.585,0.000,0.000}\fill[col6872101734026977186](axis cs:0.5,0) rectangle (axis cs:0.75,42.0);\definecolor{col8617558994330803628}{rgb}{0.626,0.000,0.000}\fill[col8617558994330803628](axis cs:0.75,0) rectangle (axis cs:1.0,40.5);\definecolor{col5464834296682647696}{rgb}{0.668,0.000,0.000}\fill[col5464834296682647696](axis cs:1.0,0) rectangle (axis cs:1.25,39.0);\definecolor{col4783569549764740341}{rgb}{0.709,0.000,0.000}\fill[col4783569549764740341](axis cs:1.25,0) rectangle (axis cs:1.5,37.5);\definecolor{col2974718715953829392}{rgb}{0.751,0.000,0.000}\fill[col2974718715953829392](axis cs:1.5,0) rectangle (axis cs:1.75,36.0);\definecolor{col5632091128412134213}{rgb}{0.792,0.000,0.000}\fill[col5632091128412134213](axis cs:1.75,0) rectangle (axis cs:2.0,34.5);\definecolor{col2545051077530005870}{rgb}{0.834,0.000,0.000}\fill[col2545051077530005870](axis cs:2.0,0) rectangle (axis cs:2.25,33.0);\definecolor{col446103634593756728}{rgb}{0.875,0.000,0.000}\fill[col446103634593756728](axis cs:2.25,0) rectangle (axis cs:2.5,31.5);\definecolor{col871652547642801784}{rgb}{0.917,0.000,0.000}\fill[col871652547642801784](axis cs:2.5,0) rectangle (axis cs:2.75,30.0);\definecolor{col6124225407017170804}{rgb}{0.958,0.000,0.000}\fill[col6124225407017170804](axis cs:2.75,0) rectangle (axis cs:3.0,28.5);\definecolor{col7612293435003433456}{rgb}{1.000,0.000,0.000}\fill[col7612293435003433456](axis cs:3.0,0) rectangle (axis cs:3.25,27.0);\definecolor{col2175867792534207977}{rgb}{1.000,0.083,0.000}\fill[col2175867792534207977](axis cs:3.25,0) rectangle (axis cs:3.5,25.5);\definecolor{col5564199979007077500}{rgb}{1.000,0.167,0.000}\fill[col5564199979007077500](axis cs:3.5,0) rectangle (axis cs:3.75,24.0);\definecolor{col5630618606011805381}{rgb}{1.000,0.250,0.000}\fill[col5630618606011805381](axis cs:3.75,0) rectangle (axis cs:4.0,22.5);\definecolor{col1356931181614417851}{rgb}{1.000,0.333,0.000}\fill[col1356931181614417851](axis cs:4.0,0) rectangle (axis cs:4.25,21.0);\definecolor{col9130189396636319341}{rgb}{1.000,0.417,0.000}\fill[col9130189396636319341](axis cs:4.25,0) rectangle (axis cs:4.5,19.5);\definecolor{col6109453877621053199}{rgb}{1.000,0.500,0.000}\fill[col6109453877621053199](axis cs:4.5,0) rectangle (axis cs:4.75,18.0);\definecolor{col2656793338778154072}{rgb}{1.000,0.583,0.000}\fill[col2656793338778154072](axis cs:4.75,0) rectangle (axis cs:5.0,16.5);\definecolor{col88100546616096308}{rgb}{1.000,0.667,0.000}\fill[col88100546616096308](axis cs:5.0,0) rectangle (axis cs:5.25,15.0);\definecolor{col6731848034686321157}{rgb}{1.000,0.750,0.000}\fill[col6731848034686321157](axis cs:5.25,0) rectangle (axis cs:5.5,13.5);\definecolor{col440538414267606032}{rgb}{1.000,0.833,0.000}\fill[col440538414267606032](axis cs:5.5,0) rectangle (axis cs:5.75,12.0);\definecolor{col7063509941045407450}{rgb}{1.000,0.917,0.000}\fill[col7063509941045407450](axis cs:5.75,0) rectangle (axis cs:6.0,10.5);\definecolor{col5542872573006607803}{rgb}{1.000,1.000,0.000}\fill[col5542872573006607803](axis cs:6.0,0) rectangle (axis cs:6.25,9.0);\definecolor{col434311982416321425}{rgb}{0.949,1.000,0.000}\fill[col434311982416321425](axis cs:6.25,0) rectangle (axis cs:6.5,7.5);\definecolor{col2552984665330296976}{rgb}{0.899,1.000,0.000}\fill[col2552984665330296976](axis cs:6.5,0) rectangle (axis cs:6.75,6.0);\definecolor{col1537566932700806431}{rgb}{0.848,1.000,0.000}\fill[col1537566932700806431](axis cs:6.75,0) rectangle (axis cs:7.0,4.5);\definecolor{col1435721566194891456}{rgb}{0.797,1.000,0.000}\fill[col1435721566194891456](axis cs:7.0,0) rectangle (axis cs:7.25,3.0);\definecolor{col9055004476750436455}{rgb}{0.747,1.000,0.000}\fill[col9055004476750436455](axis cs:7.25,0) rectangle (axis cs:7.5,1.5);\definecolor{col7191285099559704476}{rgb}{0.696,1.000,0.000}\fill[col7191285099559704476](axis cs:7.5,0) rectangle (axis cs:7.75,0.0);\definecolor{col4793053450201131005}{rgb}{0.645,1.000,0.000}\fill[col4793053450201131005](axis cs:7.75,0) rectangle (axis cs:8.0,-1.5);\definecolor{col2845572323696564397}{rgb}{0.595,1.000,0.000}\fill[col2845572323696564397](axis cs:8.0,0) rectangle (axis cs:8.25,-3.0);\definecolor{col8991249356066735249}{rgb}{0.544,1.000,0.000}\fill[col8991249356066735249](axis cs:8.25,0) rectangle (axis cs:8.5,-4.5);\definecolor{col7849048835406426577}{rgb}{0.493,1.000,0.000}\fill[col7849048835406426577](axis cs:8.5,0) rectangle (axis cs:8.75,-6.0);\definecolor{col6783153851199727330}{rgb}{0.443,1.000,0.000}\fill[col6783153851199727330](axis cs:8.75,0) rectangle (axis cs:9.0,-7.5);\definecolor{col3261179689212646199}{rgb}{0.392,1.000,0.000}\fill[col3261179689212646199](axis cs:9.0,0) rectangle (axis cs:9.25,-9.0);\definecolor{col4423516501829363785}{rgb}{0.359,1.000,0.083}\fill[col4423516501829363785](axis cs:9.25,0) rectangle (axis cs:9.5,-10.5);\definecolor{col5315220242352826913}{rgb}{0.327,1.000,0.167}\fill[col5315220242352826913](axis cs:9.5,0) rectangle (axis cs:9.75,-12.0);\definecolor{col4544446229838620800}{rgb}{0.294,1.000,0.250}\fill[col4544446229838620800](axis cs:9.75,0) rectangle (axis cs:10.0,-13.5);\definecolor{col2956574467790695438}{rgb}{0.261,1.000,0.333}\fill[col2956574467790695438](axis cs:10.0,0) rectangle (axis cs:10.25,-15.0);\definecolor{col5358938051804631789}{rgb}{0.229,1.000,0.417}\fill[col5358938051804631789](axis cs:10.25,0) rectangle (axis cs:10.5,-16.5);\definecolor{col2051763982463730581}{rgb}{0.196,1.000,0.500}\fill[col2051763982463730581](axis cs:10.5,0) rectangle (axis cs:10.75,-18.0);\definecolor{col4867912212742072797}{rgb}{0.163,1.000,0.583}\fill[col4867912212742072797](axis cs:10.75,0) rectangle (axis cs:11.0,-19.5);\definecolor{col4910413819029247324}{rgb}{0.131,1.000,0.667}\fill[col4910413819029247324](axis cs:11.0,0) rectangle (axis cs:11.25,-21.0);\definecolor{col4081265824216455168}{rgb}{0.098,1.000,0.750}\fill[col4081265824216455168](axis cs:11.25,0) rectangle (axis cs:11.5,-22.5);\definecolor{col7420696128058561502}{rgb}{0.065,1.000,0.833}\fill[col7420696128058561502](axis cs:11.5,0) rectangle (axis cs:11.75,-24.0);\definecolor{col2416017517482300156}{rgb}{0.033,1.000,0.917}\fill[col2416017517482300156](axis cs:11.75,0) rectangle (axis cs:12.0,-25.5);\definecolor{col3785469391428712902}{rgb}{0.000,1.000,1.000}\fill[col3785469391428712902](axis cs:12.0,0) rectangle (axis cs:12.25,-27.0);\definecolor{col4317049797072896755}{rgb}{0.000,0.917,0.975}\fill[col4317049797072896755](axis cs:12.25,0) rectangle (axis cs:12.5,-28.5);\definecolor{col196222419406224163}{rgb}{0.000,0.833,0.951}\fill[col196222419406224163](axis cs:12.5,0) rectangle (axis cs:12.75,-30.0);\definecolor{col4961838848937621247}{rgb}{0.000,0.750,0.926}\fill[col4961838848937621247](axis cs:12.75,0) rectangle (axis cs:13.0,-31.5);\definecolor{col4016665756981997652}{rgb}{0.000,0.667,0.902}\fill[col4016665756981997652](axis cs:13.0,0) rectangle (axis cs:13.25,-33.0);\definecolor{col2901038624366475270}{rgb}{0.000,0.583,0.877}\fill[col2901038624366475270](axis cs:13.25,0) rectangle (axis cs:13.5,-34.5);\definecolor{col8382702389958507880}{rgb}{0.000,0.500,0.853}\fill[col8382702389958507880](axis cs:13.5,0) rectangle (axis cs:13.75,-36.0);\definecolor{col1807142092565054687}{rgb}{0.000,0.417,0.828}\fill[col1807142092565054687](axis cs:13.75,0) rectangle (axis cs:14.0,-37.5);\definecolor{col6699154789018159406}{rgb}{0.000,0.333,0.804}\fill[col6699154789018159406](axis cs:14.0,0) rectangle (axis cs:14.25,-39.0);\definecolor{col3304181054234404722}{rgb}{0.000,0.250,0.779}\fill[col3304181054234404722](axis cs:14.25,0) rectangle (axis cs:14.5,-40.5);\definecolor{col7815590204667084488}{rgb}{0.000,0.167,0.755}\fill[col7815590204667084488](axis cs:14.5,0) rectangle (axis cs:14.75,-42.0);\definecolor{col5186138197947134588}{rgb}{0.000,0.083,0.730}\fill[col5186138197947134588](axis cs:14.75,0) rectangle (axis cs:15.0,-43.5);%
+\end{axis}%
+\end{tikzpicture}%
+\hspace{0.5cm}%
+\begin{tikzpicture}\definecolor{legcol0}{rgb}{0.000,0.000,0.706}\fill[legcol0] (0,0.000) rectangle (0.5,0.080);\definecolor{legcol1}{rgb}{0.000,0.102,0.736}\fill[legcol1] (0,0.080) rectangle (0.5,0.160);\definecolor{legcol2}{rgb}{0.000,0.204,0.766}\fill[legcol2] (0,0.160) rectangle (0.5,0.240);\definecolor{legcol3}{rgb}{0.000,0.306,0.796}\fill[legcol3] (0,0.240) rectangle (0.5,0.320);\definecolor{legcol4}{rgb}{0.000,0.408,0.826}\fill[legcol4] (0,0.320) rectangle (0.5,0.400);\definecolor{legcol5}{rgb}{0.000,0.510,0.856}\fill[legcol5] (0,0.400) rectangle (0.5,0.480);\definecolor{legcol6}{rgb}{0.000,0.612,0.886}\fill[legcol6] (0,0.480) rectangle (0.5,0.560);\definecolor{legcol7}{rgb}{0.000,0.714,0.916}\fill[legcol7] (0,0.560) rectangle (0.5,0.640);\definecolor{legcol8}{rgb}{0.000,0.816,0.946}\fill[legcol8] (0,0.640) rectangle (0.5,0.720);\definecolor{legcol9}{rgb}{0.000,0.918,0.976}\fill[legcol9] (0,0.720) rectangle (0.5,0.800);\definecolor{legcol10}{rgb}{0.008,1.000,0.980}\fill[legcol10] (0,0.800) rectangle (0.5,0.880);\definecolor{legcol11}{rgb}{0.048,1.000,0.878}\fill[legcol11] (0,0.880) rectangle (0.5,0.960);\definecolor{legcol12}{rgb}{0.088,1.000,0.776}\fill[legcol12] (0,0.960) rectangle (0.5,1.040);\definecolor{legcol13}{rgb}{0.128,1.000,0.673}\fill[legcol13] (0,1.040) rectangle (0.5,1.120);\definecolor{legcol14}{rgb}{0.168,1.000,0.571}\fill[legcol14] (0,1.120) rectangle (0.5,1.200);\definecolor{legcol15}{rgb}{0.208,1.000,0.469}\fill[legcol15] (0,1.200) rectangle (0.5,1.280);\definecolor{legcol16}{rgb}{0.248,1.000,0.367}\fill[legcol16] (0,1.280) rectangle (0.5,1.360);\definecolor{legcol17}{rgb}{0.288,1.000,0.265}\fill[legcol17] (0,1.360) rectangle (0.5,1.440);\definecolor{legcol18}{rgb}{0.328,1.000,0.163}\fill[legcol18] (0,1.440) rectangle (0.5,1.520);\definecolor{legcol19}{rgb}{0.368,1.000,0.061}\fill[legcol19] (0,1.520) rectangle (0.5,1.600);\definecolor{legcol20}{rgb}{0.417,1.000,0.000}\fill[legcol20] (0,1.600) rectangle (0.5,1.680);\definecolor{legcol21}{rgb}{0.479,1.000,0.000}\fill[legcol21] (0,1.680) rectangle (0.5,1.760);\definecolor{legcol22}{rgb}{0.541,1.000,0.000}\fill[legcol22] (0,1.760) rectangle (0.5,1.840);\definecolor{legcol23}{rgb}{0.603,1.000,0.000}\fill[legcol23] (0,1.840) rectangle (0.5,1.920);\definecolor{legcol24}{rgb}{0.665,1.000,0.000}\fill[legcol24] (0,1.920) rectangle (0.5,2.000);\definecolor{legcol25}{rgb}{0.727,1.000,0.000}\fill[legcol25] (0,2.000) rectangle (0.5,2.080);\definecolor{legcol26}{rgb}{0.789,1.000,0.000}\fill[legcol26] (0,2.080) rectangle (0.5,2.160);\definecolor{legcol27}{rgb}{0.851,1.000,0.000}\fill[legcol27] (0,2.160) rectangle (0.5,2.240);\definecolor{legcol28}{rgb}{0.913,1.000,0.000}\fill[legcol28] (0,2.240) rectangle (0.5,2.320);\definecolor{legcol29}{rgb}{0.975,1.000,0.000}\fill[legcol29] (0,2.320) rectangle (0.5,2.400);\definecolor{legcol30}{rgb}{1.000,0.939,0.000}\fill[legcol30] (0,2.400) rectangle (0.5,2.480);\definecolor{legcol31}{rgb}{1.000,0.837,0.000}\fill[legcol31] (0,2.480) rectangle (0.5,2.560);\definecolor{legcol32}{rgb}{1.000,0.735,0.000}\fill[legcol32] (0,2.560) rectangle (0.5,2.640);\definecolor{legcol33}{rgb}{1.000,0.633,0.000}\fill[legcol33] (0,2.640) rectangle (0.5,2.720);\definecolor{legcol34}{rgb}{1.000,0.531,0.000}\fill[legcol34] (0,2.720) rectangle (0.5,2.800);\definecolor{legcol35}{rgb}{1.000,0.429,0.000}\fill[legcol35] (0,2.800) rectangle (0.5,2.880);\definecolor{legcol36}{rgb}{1.000,0.327,0.000}\fill[legcol36] (0,2.880) rectangle (0.5,2.960);\definecolor{legcol37}{rgb}{1.000,0.224,0.000}\fill[legcol37] (0,2.960) rectangle (0.5,3.040);\definecolor{legcol38}{rgb}{1.000,0.122,0.000}\fill[legcol38] (0,3.040) rectangle (0.5,3.120);\definecolor{legcol39}{rgb}{1.000,0.020,0.000}\fill[legcol39] (0,3.120) rectangle (0.5,3.200);\definecolor{legcol40}{rgb}{0.959,0.000,0.000}\fill[legcol40] (0,3.200) rectangle (0.5,3.280);\definecolor{legcol41}{rgb}{0.909,0.000,0.000}\fill[legcol41] (0,3.280) rectangle (0.5,3.360);\definecolor{legcol42}{rgb}{0.858,0.000,0.000}\fill[legcol42] (0,3.360) rectangle (0.5,3.440);\definecolor{legcol43}{rgb}{0.807,0.000,0.000}\fill[legcol43] (0,3.440) rectangle (0.5,3.520);\definecolor{legcol44}{rgb}{0.756,0.000,0.000}\fill[legcol44] (0,3.520) rectangle (0.5,3.600);\definecolor{legcol45}{rgb}{0.705,0.000,0.000}\fill[legcol45] (0,3.600) rectangle (0.5,3.680);\definecolor{legcol46}{rgb}{0.654,0.000,0.000}\fill[legcol46] (0,3.680) rectangle (0.5,3.760);\definecolor{legcol47}{rgb}{0.604,0.000,0.000}\fill[legcol47] (0,3.760) rectangle (0.5,3.840);\definecolor{legcol48}{rgb}{0.553,0.000,0.000}\fill[legcol48] (0,3.840) rectangle (0.5,3.920);\definecolor{legcol49}{rgb}{0.502,0.000,0.000}\fill[legcol49] (0,3.920) rectangle (0.5,4.000);\draw (0,0) rectangle (0.5,4.0);\node[anchor=west] at (0.6, 0) {-45.0};\node[anchor=west] at (0.6, 4.0) {45.0};\node[anchor=south] at (0.25, 4.2) {\scriptsize Shear values};\end{tikzpicture}%
+\end{figure}
+
+%
+\clearpage%
+\subsection{Bending Moment Diagram}%
+\label{subsec:BendingMomentDiagram}%
+The Bending Moment Diagram (BMD) exhibits a parabolic curve, characteristic of uniformly distributed loading. The maximum moment occurs exactly where the shear force is zero. This peak value ($wL^2/8$) dictates the required section modulus for the beam to resist failure in flexure.%
+\par\vspace{3.5cm}%
+
+
+\begin{figure}[h!]%
+\centering%
+\begin{tikzpicture}%
+\begin{axis}[axis lines=left, ticks=both, height=6cm, width=12cm, title=Bending Moment Distribution, enlarge x limits=false, xmin=0.0, xmax=15.0, ymin=-3.4999139143627354e-13, ymax=168.74999999999994, xlabel={Span (m)}, ylabel={Bending Moment (kNm)}]%
+\draw[purple, thick] (axis cs:0,0) -- (axis cs:15.2,0);%
+\definecolor{col3603771682339011698}{rgb}{0.000,0.000,0.706}\fill[col3603771682339011698](axis cs:0.0,0) rectangle (axis cs:0.25,-0.0);\definecolor{col1472992431041976755}{rgb}{0.000,0.328,0.802}\fill[col1472992431041976755](axis cs:0.25,0) rectangle (axis cs:0.5,11.062);\definecolor{col7582066329759715281}{rgb}{0.000,0.644,0.895}\fill[col7582066329759715281](axis cs:0.5,0) rectangle (axis cs:0.75,21.75);\definecolor{col2858154397728542280}{rgb}{0.000,0.950,0.985}\fill[col2858154397728542280](axis cs:0.75,0) rectangle (axis cs:1.0,32.062);\definecolor{col519643526853464088}{rgb}{0.096,1.000,0.756}\fill[col519643526853464088](axis cs:1.0,0) rectangle (axis cs:1.25,42.0);\definecolor{col6244260232680347224}{rgb}{0.207,1.000,0.472}\fill[col6244260232680347224](axis cs:1.25,0) rectangle (axis cs:1.5,51.562);\definecolor{col6607674096961011811}{rgb}{0.314,1.000,0.200}\fill[col6607674096961011811](axis cs:1.5,0) rectangle (axis cs:1.75,60.75);\definecolor{col7401328148943589348}{rgb}{0.429,1.000,0.000}\fill[col7401328148943589348](axis cs:1.75,0) rectangle (axis cs:2.0,69.562);\definecolor{col3346531679603731594}{rgb}{0.581,1.000,0.000}\fill[col3346531679603731594](axis cs:2.0,0) rectangle (axis cs:2.25,78.0);\definecolor{col153296652033481016}{rgb}{0.726,1.000,0.000}\fill[col153296652033481016](axis cs:2.25,0) rectangle (axis cs:2.5,86.062);\definecolor{col2836215906192529515}{rgb}{0.865,1.000,0.000}\fill[col2836215906192529515](axis cs:2.5,0) rectangle (axis cs:2.75,93.75);\definecolor{col3779491230462503854}{rgb}{0.997,1.000,0.000}\fill[col3779491230462503854](axis cs:2.75,0) rectangle (axis cs:3.0,101.062);\definecolor{col6809313378989948390}{rgb}{1.000,0.800,0.000}\fill[col6809313378989948390](axis cs:3.0,0) rectangle (axis cs:3.25,108.0);\definecolor{col1387668575965362096}{rgb}{1.000,0.606,0.000}\fill[col1387668575965362096](axis cs:3.25,0) rectangle (axis cs:3.5,114.562);\definecolor{col8586295142228244896}{rgb}{1.000,0.422,0.000}\fill[col8586295142228244896](axis cs:3.5,0) rectangle (axis cs:3.75,120.75);\definecolor{col4689342217559299053}{rgb}{1.000,0.250,0.000}\fill[col4689342217559299053](axis cs:3.75,0) rectangle (axis cs:4.0,126.562);\definecolor{col2718757504956632500}{rgb}{1.000,0.089,0.000}\fill[col2718757504956632500](axis cs:4.0,0) rectangle (axis cs:4.25,132.0);\definecolor{col7809229629925342063}{rgb}{0.970,0.000,0.000}\fill[col7809229629925342063](axis cs:4.25,0) rectangle (axis cs:4.5,137.062);\definecolor{col3715687095143393201}{rgb}{0.900,0.000,0.000}\fill[col3715687095143393201](axis cs:4.5,0) rectangle (axis cs:4.75,141.75);\definecolor{col2973446953048594180}{rgb}{0.837,0.000,0.000}\fill[col2973446953048594180](axis cs:4.75,0) rectangle (axis cs:5.0,146.062);\definecolor{col9086311791972265366}{rgb}{0.779,0.000,0.000}\fill[col9086311791972265366](axis cs:5.0,0) rectangle (axis cs:5.25,150.0);\definecolor{col8910719695765888579}{rgb}{0.726,0.000,0.000}\fill[col8910719695765888579](axis cs:5.25,0) rectangle (axis cs:5.5,153.562);\definecolor{col3130211524847133502}{rgb}{0.679,0.000,0.000}\fill[col3130211524847133502](axis cs:5.5,0) rectangle (axis cs:5.75,156.75);\definecolor{col375832732830163762}{rgb}{0.638,0.000,0.000}\fill[col375832732830163762](axis cs:5.75,0) rectangle (axis cs:6.0,159.562);\definecolor{col8481855897798873511}{rgb}{0.602,0.000,0.000}\fill[col8481855897798873511](axis cs:6.0,0) rectangle (axis cs:6.25,162.0);\definecolor{col4247870109771890391}{rgb}{0.571,0.000,0.000}\fill[col4247870109771890391](axis cs:6.25,0) rectangle (axis cs:6.5,164.062);\definecolor{col159998071009241796}{rgb}{0.546,0.000,0.000}\fill[col159998071009241796](axis cs:6.5,0) rectangle (axis cs:6.75,165.75);\definecolor{col157270912875223897}{rgb}{0.527,0.000,0.000}\fill[col157270912875223897](axis cs:6.75,0) rectangle (axis cs:7.0,167.062);\definecolor{col1063029492419590539}{rgb}{0.513,0.000,0.000}\fill[col1063029492419590539](axis cs:7.0,0) rectangle (axis cs:7.25,168.0);\definecolor{col2773934169616362127}{rgb}{0.505,0.000,0.000}\fill[col2773934169616362127](axis cs:7.25,0) rectangle (axis cs:7.5,168.562);\definecolor{col8837377819086572389}{rgb}{0.502,0.000,0.000}\fill[col8837377819086572389](axis cs:7.5,0) rectangle (axis cs:7.75,168.75);\definecolor{col2211989614479584662}{rgb}{0.505,0.000,0.000}\fill[col2211989614479584662](axis cs:7.75,0) rectangle (axis cs:8.0,168.562);\definecolor{col4602975833639015866}{rgb}{0.513,0.000,0.000}\fill[col4602975833639015866](axis cs:8.0,0) rectangle (axis cs:8.25,168.0);\definecolor{col644441776380468396}{rgb}{0.527,0.000,0.000}\fill[col644441776380468396](axis cs:8.25,0) rectangle (axis cs:8.5,167.062);\definecolor{col8759767931740285784}{rgb}{0.546,0.000,0.000}\fill[col8759767931740285784](axis cs:8.5,0) rectangle (axis cs:8.75,165.75);\definecolor{col4489785581667790150}{rgb}{0.571,0.000,0.000}\fill[col4489785581667790150](axis cs:8.75,0) rectangle (axis cs:9.0,164.062);\definecolor{col3544874340768589951}{rgb}{0.602,0.000,0.000}\fill[col3544874340768589951](axis cs:9.0,0) rectangle (axis cs:9.25,162.0);\definecolor{col9000104529558915684}{rgb}{0.638,0.000,0.000}\fill[col9000104529558915684](axis cs:9.25,0) rectangle (axis cs:9.5,159.562);\definecolor{col7117312799117003543}{rgb}{0.679,0.000,0.000}\fill[col7117312799117003543](axis cs:9.5,0) rectangle (axis cs:9.75,156.75);\definecolor{col5955424637381904789}{rgb}{0.726,0.000,0.000}\fill[col5955424637381904789](axis cs:9.75,0) rectangle (axis cs:10.0,153.562);\definecolor{col6754982781236126740}{rgb}{0.779,0.000,0.000}\fill[col6754982781236126740](axis cs:10.0,0) rectangle (axis cs:10.25,150.0);\definecolor{col4187843249782720166}{rgb}{0.837,0.000,0.000}\fill[col4187843249782720166](axis cs:10.25,0) rectangle (axis cs:10.5,146.062);\definecolor{col1071565807896990549}{rgb}{0.900,0.000,0.000}\fill[col1071565807896990549](axis cs:10.5,0) rectangle (axis cs:10.75,141.75);\definecolor{col5131381047471080385}{rgb}{0.970,0.000,0.000}\fill[col5131381047471080385](axis cs:10.75,0) rectangle (axis cs:11.0,137.062);\definecolor{col1600105679820856730}{rgb}{1.000,0.089,0.000}\fill[col1600105679820856730](axis cs:11.0,0) rectangle (axis cs:11.25,132.0);\definecolor{col6984282469805243069}{rgb}{1.000,0.250,0.000}\fill[col6984282469805243069](axis cs:11.25,0) rectangle (axis cs:11.5,126.562);\definecolor{col3723395598061478630}{rgb}{1.000,0.422,0.000}\fill[col3723395598061478630](axis cs:11.5,0) rectangle (axis cs:11.75,120.75);\definecolor{col3669337019398967058}{rgb}{1.000,0.606,0.000}\fill[col3669337019398967058](axis cs:11.75,0) rectangle (axis cs:12.0,114.562);\definecolor{col8759346113019841631}{rgb}{1.000,0.800,0.000}\fill[col8759346113019841631](axis cs:12.0,0) rectangle (axis cs:12.25,108.0);\definecolor{col3675584668856492207}{rgb}{0.997,1.000,0.000}\fill[col3675584668856492207](axis cs:12.25,0) rectangle (axis cs:12.5,101.062);\definecolor{col3956401330856237372}{rgb}{0.865,1.000,0.000}\fill[col3956401330856237372](axis cs:12.5,0) rectangle (axis cs:12.75,93.75);\definecolor{col4825383643858210953}{rgb}{0.726,1.000,0.000}\fill[col4825383643858210953](axis cs:12.75,0) rectangle (axis cs:13.0,86.062);\definecolor{col2493518867099668256}{rgb}{0.581,1.000,0.000}\fill[col2493518867099668256](axis cs:13.0,0) rectangle (axis cs:13.25,78.0);\definecolor{col8704468865828978066}{rgb}{0.429,1.000,0.000}\fill[col8704468865828978066](axis cs:13.25,0) rectangle (axis cs:13.5,69.562);\definecolor{col7631793794692746567}{rgb}{0.314,1.000,0.200}\fill[col7631793794692746567](axis cs:13.5,0) rectangle (axis cs:13.75,60.75);\definecolor{col5554442630277593368}{rgb}{0.207,1.000,0.472}\fill[col5554442630277593368](axis cs:13.75,0) rectangle (axis cs:14.0,51.562);\definecolor{col6898804682805453970}{rgb}{0.096,1.000,0.756}\fill[col6898804682805453970](axis cs:14.0,0) rectangle (axis cs:14.25,42.0);\definecolor{col1765294259463040024}{rgb}{0.000,0.950,0.985}\fill[col1765294259463040024](axis cs:14.25,0) rectangle (axis cs:14.5,32.062);\definecolor{col1009685120810359858}{rgb}{0.000,0.644,0.895}\fill[col1009685120810359858](axis cs:14.5,0) rectangle (axis cs:14.75,21.75);\definecolor{col5702199988465707549}{rgb}{0.000,0.328,0.802}\fill[col5702199988465707549](axis cs:14.75,0) rectangle (axis cs:15.0,11.062);%
+\end{axis}%
+\end{tikzpicture}%
+\hspace{0.5cm}%
+\begin{tikzpicture}\definecolor{legcol0}{rgb}{0.000,0.000,0.706}\fill[legcol0] (0,0.000) rectangle (0.5,0.080);\definecolor{legcol1}{rgb}{0.000,0.102,0.736}\fill[legcol1] (0,0.080) rectangle (0.5,0.160);\definecolor{legcol2}{rgb}{0.000,0.204,0.766}\fill[legcol2] (0,0.160) rectangle (0.5,0.240);\definecolor{legcol3}{rgb}{0.000,0.306,0.796}\fill[legcol3] (0,0.240) rectangle (0.5,0.320);\definecolor{legcol4}{rgb}{0.000,0.408,0.826}\fill[legcol4] (0,0.320) rectangle (0.5,0.400);\definecolor{legcol5}{rgb}{0.000,0.510,0.856}\fill[legcol5] (0,0.400) rectangle (0.5,0.480);\definecolor{legcol6}{rgb}{0.000,0.612,0.886}\fill[legcol6] (0,0.480) rectangle (0.5,0.560);\definecolor{legcol7}{rgb}{0.000,0.714,0.916}\fill[legcol7] (0,0.560) rectangle (0.5,0.640);\definecolor{legcol8}{rgb}{0.000,0.816,0.946}\fill[legcol8] (0,0.640) rectangle (0.5,0.720);\definecolor{legcol9}{rgb}{0.000,0.918,0.976}\fill[legcol9] (0,0.720) rectangle (0.5,0.800);\definecolor{legcol10}{rgb}{0.008,1.000,0.980}\fill[legcol10] (0,0.800) rectangle (0.5,0.880);\definecolor{legcol11}{rgb}{0.048,1.000,0.878}\fill[legcol11] (0,0.880) rectangle (0.5,0.960);\definecolor{legcol12}{rgb}{0.088,1.000,0.776}\fill[legcol12] (0,0.960) rectangle (0.5,1.040);\definecolor{legcol13}{rgb}{0.128,1.000,0.673}\fill[legcol13] (0,1.040) rectangle (0.5,1.120);\definecolor{legcol14}{rgb}{0.168,1.000,0.571}\fill[legcol14] (0,1.120) rectangle (0.5,1.200);\definecolor{legcol15}{rgb}{0.208,1.000,0.469}\fill[legcol15] (0,1.200) rectangle (0.5,1.280);\definecolor{legcol16}{rgb}{0.248,1.000,0.367}\fill[legcol16] (0,1.280) rectangle (0.5,1.360);\definecolor{legcol17}{rgb}{0.288,1.000,0.265}\fill[legcol17] (0,1.360) rectangle (0.5,1.440);\definecolor{legcol18}{rgb}{0.328,1.000,0.163}\fill[legcol18] (0,1.440) rectangle (0.5,1.520);\definecolor{legcol19}{rgb}{0.368,1.000,0.061}\fill[legcol19] (0,1.520) rectangle (0.5,1.600);\definecolor{legcol20}{rgb}{0.417,1.000,0.000}\fill[legcol20] (0,1.600) rectangle (0.5,1.680);\definecolor{legcol21}{rgb}{0.479,1.000,0.000}\fill[legcol21] (0,1.680) rectangle (0.5,1.760);\definecolor{legcol22}{rgb}{0.541,1.000,0.000}\fill[legcol22] (0,1.760) rectangle (0.5,1.840);\definecolor{legcol23}{rgb}{0.603,1.000,0.000}\fill[legcol23] (0,1.840) rectangle (0.5,1.920);\definecolor{legcol24}{rgb}{0.665,1.000,0.000}\fill[legcol24] (0,1.920) rectangle (0.5,2.000);\definecolor{legcol25}{rgb}{0.727,1.000,0.000}\fill[legcol25] (0,2.000) rectangle (0.5,2.080);\definecolor{legcol26}{rgb}{0.789,1.000,0.000}\fill[legcol26] (0,2.080) rectangle (0.5,2.160);\definecolor{legcol27}{rgb}{0.851,1.000,0.000}\fill[legcol27] (0,2.160) rectangle (0.5,2.240);\definecolor{legcol28}{rgb}{0.913,1.000,0.000}\fill[legcol28] (0,2.240) rectangle (0.5,2.320);\definecolor{legcol29}{rgb}{0.975,1.000,0.000}\fill[legcol29] (0,2.320) rectangle (0.5,2.400);\definecolor{legcol30}{rgb}{1.000,0.939,0.000}\fill[legcol30] (0,2.400) rectangle (0.5,2.480);\definecolor{legcol31}{rgb}{1.000,0.837,0.000}\fill[legcol31] (0,2.480) rectangle (0.5,2.560);\definecolor{legcol32}{rgb}{1.000,0.735,0.000}\fill[legcol32] (0,2.560) rectangle (0.5,2.640);\definecolor{legcol33}{rgb}{1.000,0.633,0.000}\fill[legcol33] (0,2.640) rectangle (0.5,2.720);\definecolor{legcol34}{rgb}{1.000,0.531,0.000}\fill[legcol34] (0,2.720) rectangle (0.5,2.800);\definecolor{legcol35}{rgb}{1.000,0.429,0.000}\fill[legcol35] (0,2.800) rectangle (0.5,2.880);\definecolor{legcol36}{rgb}{1.000,0.327,0.000}\fill[legcol36] (0,2.880) rectangle (0.5,2.960);\definecolor{legcol37}{rgb}{1.000,0.224,0.000}\fill[legcol37] (0,2.960) rectangle (0.5,3.040);\definecolor{legcol38}{rgb}{1.000,0.122,0.000}\fill[legcol38] (0,3.040) rectangle (0.5,3.120);\definecolor{legcol39}{rgb}{1.000,0.020,0.000}\fill[legcol39] (0,3.120) rectangle (0.5,3.200);\definecolor{legcol40}{rgb}{0.959,0.000,0.000}\fill[legcol40] (0,3.200) rectangle (0.5,3.280);\definecolor{legcol41}{rgb}{0.909,0.000,0.000}\fill[legcol41] (0,3.280) rectangle (0.5,3.360);\definecolor{legcol42}{rgb}{0.858,0.000,0.000}\fill[legcol42] (0,3.360) rectangle (0.5,3.440);\definecolor{legcol43}{rgb}{0.807,0.000,0.000}\fill[legcol43] (0,3.440) rectangle (0.5,3.520);\definecolor{legcol44}{rgb}{0.756,0.000,0.000}\fill[legcol44] (0,3.520) rectangle (0.5,3.600);\definecolor{legcol45}{rgb}{0.705,0.000,0.000}\fill[legcol45] (0,3.600) rectangle (0.5,3.680);\definecolor{legcol46}{rgb}{0.654,0.000,0.000}\fill[legcol46] (0,3.680) rectangle (0.5,3.760);\definecolor{legcol47}{rgb}{0.604,0.000,0.000}\fill[legcol47] (0,3.760) rectangle (0.5,3.840);\definecolor{legcol48}{rgb}{0.553,0.000,0.000}\fill[legcol48] (0,3.840) rectangle (0.5,3.920);\definecolor{legcol49}{rgb}{0.502,0.000,0.000}\fill[legcol49] (0,3.920) rectangle (0.5,4.000);\draw (0,0) rectangle (0.5,4.0);\node[anchor=west] at (0.6, 0) {-0.0};\node[anchor=west] at (0.6, 4.0) {168.7};\node[anchor=south] at (0.25, 4.2) {\scriptsize Moment values};\end{tikzpicture}%
+\end{figure}
+
+%
+\end{document}
